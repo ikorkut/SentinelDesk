@@ -23,7 +23,9 @@ services:
       AUDIT_ATTEMPTED_USERNAME: ${AUDIT_ATTEMPTED_USERNAME:-true}
       AUTO_BAN_MINUTES: ${AUTO_BAN_MINUTES:-30}
       BLOCK_EXEMPT: ${BLOCK_EXEMPT:-127.0.0.0/8,::1/128,172.16.0.0/12}
-    networks: [data]
+    networks:
+      - data
+      - frontend
     depends_on:
       db:
         condition: service_healthy
@@ -71,6 +73,8 @@ services:
 networks:
   data:
     internal: true
+  frontend:
+    driver: bridge
 
 volumes:
   postgres_data:
