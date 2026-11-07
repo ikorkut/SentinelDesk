@@ -73,6 +73,8 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
       - ./monitoring/grafana-datasource.yaml:/etc/grafana/provisioning/datasources/loki.yaml:ro
+      - ./monitoring/grafana-dashboards.yaml:/etc/grafana/provisioning/dashboards/sentineldesk.yaml:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
     networks:
       - monitoring
       - grafana_access

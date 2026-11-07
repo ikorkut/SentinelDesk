@@ -15,6 +15,14 @@ services:
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:?Set ALLOWED_HOSTS in .env}
       SESSION_HOURS: "8"
       LOG_LEVEL: INFO
+      # v0.3 options (defaults shown)
+      CONTENT_PROTECTION: ${CONTENT_PROTECTION:-true}
+      PROTECT_HIDE_ON_BLUR: ${PROTECT_HIDE_ON_BLUR:-true}
+      TRUST_FORWARDED_FOR: ${TRUST_FORWARDED_FOR:-false}
+      AUDIT_CLEAR_CLIENT: ${AUDIT_CLEAR_CLIENT:-true}
+      AUDIT_ATTEMPTED_USERNAME: ${AUDIT_ATTEMPTED_USERNAME:-true}
+      AUTO_BAN_MINUTES: ${AUTO_BAN_MINUTES:-30}
+      BLOCK_EXEMPT: ${BLOCK_EXEMPT:-127.0.0.0/8,::1/128,172.16.0.0/12}
     networks: [data]
     depends_on:
       db:

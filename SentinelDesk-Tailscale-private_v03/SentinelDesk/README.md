@@ -1,5 +1,7 @@
 # SentinelDesk 1.1 — private Tailscale deployment
 
+> **v0.3 additions** (security dashboard, IP/identity/MAC blocking, copy/screenshot deterrents, Grafana dashboard, local test setup): see [README-v03-TR.md](README-v03-TR.md).
+
 A small SOC incident queue for a Blue Team / SOC lab.
 
 ## Target architecture

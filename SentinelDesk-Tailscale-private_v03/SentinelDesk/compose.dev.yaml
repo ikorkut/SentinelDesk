@@ -1,0 +1,27 @@
+# Local TEST override (your own machine). Never use on the Debian/Tailscale server.
+#
+#   cp .env.example .env            # the placeholder values are fine for a local test
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+#   docker compose exec app python -m app.bootstrap_admin
+#   docker compose exec app python -m app.seed_demo      # synthetic events for the dashboard
+#   open http://localhost:8000
+#
+# What changes in dev:
+#  * APP_ENV=development  -> plain "sd_session" cookie (no __Host-/Secure) so http://localhost works.
+#  * Port stays bound to 127.0.0.1 only (inherited from compose.yaml).
+#  * TRUST_TAILSCALE_IDENTITY=true so you can SIMULATE tailnet users with curl:
+#        curl -H "Tailscale-User-Login: red@example.com" http://localhost:8000/login
+#  * TRUST_FORWARDED_FOR=true and a loopback-only exempt list so you can SIMULATE client IPs:
+#        curl -H "X-Forwarded-For: 203.0.113.9" http://localhost:8000/login
+#    (Docker Desktop shows every real request as coming from a bridge address, so IP rules
+#     can only be exercised through the header here.)
+services:
+  app:
+    environment:
+      APP_ENV: development
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      TRUST_TAILSCALE_IDENTITY: "true"
+      TRUST_FORWARDED_FOR: "true"
+      BLOCK_EXEMPT: "127.0.0.0/8,::1/128"
+      AUTO_BAN_MINUTES: "5"
+      LOG_LEVEL: INFO
